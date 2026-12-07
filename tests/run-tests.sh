@@ -67,6 +67,15 @@ else
 fi
 rm -f "$TMP_DIR/bad/indent.yml"
 
+printf 'name: demo\r\n' > "$TMP_DIR/bad/crlf.yml"
+
+if "$CHECKER" --root "$TMP_DIR/bad" --quiet 2>/dev/null; then
+  fail "accepted crlf line endings"
+else
+  pass "rejects crlf line endings"
+fi
+rm -f "$TMP_DIR/bad/crlf.yml"
+
 python3 - "$ROOT_DIR/config/yamlcheck.toml" <<'PY'
 import sys
 import tomllib
